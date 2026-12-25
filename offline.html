@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline — Rattles of Shiloh</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6fa;
+      color: #181c24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 1rem;
+      text-align: center;
+    }
+    .box {
+      background: #ffffff;
+      border: 1px solid #dde2ec;
+      border-radius: 14px;
+      padding: 2rem 1.5rem;
+      max-width: 380px;
+    }
+    h1 { margin: 0 0 0.5rem; font-size: 1.25rem; color: #0f295c; }
+    p { margin: 0 0 1.25rem; font-size: 0.9rem; color: #5e6778; }
+    button {
+      background: #0f295c;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 0.65rem 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>You Are Offline</h1>
+    <p>No internet connection right now. Reconnect to sync Rattles of Shiloh data.</p>
+    <button onclick="window.location.reload()">Try Again</button>
+  </div>
+</body>
+</html>
