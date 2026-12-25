@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f295c" />
+  <title>Rattles of Shiloh — Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>Rattles of Shiloh</h1>
+        <p>Consistency · Punctuality · Accountability</p>
+        <span id="sync-status" style="font-size:0.78rem;color:#dbeafe;display:block;margin-top:0.2rem;">Connecting...</span>
+      </div>
+      <input type="month" id="month-select" aria-label="Select month" />
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="checkin">Weekly Check-In</button>
+      <button type="button" class="tab" data-tab="contrib">Contributions</button>
+      <button type="button" class="tab" data-tab="board">Team Board</button>
+      <button type="button" class="tab" data-tab="members">Members</button>
+    </nav>
+
+    <!-- 1. WEEKLY CHECK-IN -->
+    <section id="tab-checkin" class="panel">
+      <form id="checkin-form" class="card">
+        <h2>Weekly Check-In</h2>
+        <div class="row-2">
+          <label>Member Name
+            <select id="member-select" required></select>
+          </label>
+          <label>Week
+            <select id="week-select">
+              <option value="Week 1">Week 1</option>
+              <option value="Week 2">Week 2</option>
+              <option value="Week 3">Week 3</option>
+              <option value="Week 4">Week 4</option>
+              <option value="Week 5">Week 5</option>
+            </select>
+          </label>
+        </div>
+        <div class="block">
+          <h3>General Church Prayers (Tue – Fri)</h3>
+          <div class="day-pills" id="prayer-days">
+            <label><input type="checkbox" value="Tue" /><span>Tue</span></label>
+            <label><input type="checkbox" value="Wed" /><span>Wed</span></label>
+            <label><input type="checkbox" value="Thu" /><span>Thu</span></label>
+            <label><input type="checkbox" value="Fri" /><span>Fri</span></label>
+          </div>
+          <label style="margin-top:0.6rem;">Prayer Focus / Note (Optional)
+            <input type="text" id="prayer-note" placeholder="e.g., Intercession, fasting..." />
+          </label>
+        </div>
+        <div class="block">
+          <h3>Practice Attendance &amp; Punctuality (Mon, Wed, Sat)</h3>
+          <div class="prac-list">
+            <div class="prac-row">
+              <span>Monday Practice</span>
+              <select id="prac-mon">
+                <option value="Early">Early</option>
+                <option value="On Time" selected>On Time</option>
+                <option value="Late">Late</option>
+                <option value="Excused">Excused</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </div>
+            <div class="prac-row">
+              <span>Wednesday Practice</span>
+              <select id="prac-wed">
+                <option value="Early">Early</option>
+                <option value="On Time" selected>On Time</option>
+                <option value="Late">Late</option>
+                <option value="Excused">Excused</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </div>
+            <div class="prac-row">
+              <span>Saturday Practice</span>
+              <select id="prac-sat">
+                <option value="Early">Early</option>
+                <option value="On Time" selected>On Time</option>
+                <option value="Late">Late</option>
+                <option value="Excused">Excused</option>
+                <option value="Absent">Absent</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="block">
+          <h3>Personal Bible Study</h3>
+          <div class="row-2">
+            <label>Days Studied (0–7)
+              <input type="number" id="bible-days" min="0" max="7" value="5" required />
+            </label>
+            <label>Scripture / Takeaway
+              <input type="text" id="bible-note" placeholder="e.g., Psalm 27" />
+            </label>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Save Weekly Check-In</button>
+        <p id="checkin-msg" class="msg"></p>
+      </form>
+      <div class="card">
+        <h2>Saved Check-Ins (<span id="month-label"></span>)</h2>
+        <div id="logs-list"></div>
+      </div>
+    </section>
+
+    <!-- 2. CONTRIBUTIONS -->
+    <section id="tab-contrib" class="panel" hidden>
+      <form id="contrib-form" class="card">
+        <h2>Monthly Contribution (Target: KES <span id="target-display">200</span>)</h2>
+        <div class="row-2">
+          <label>Member Name
+            <select id="contrib-member" required></select>
+          </label>
+          <label>Status
+            <select id="contrib-status">
+              <option value="Paid">Paid</option>
+              <option value="Partial">Partial</option>
+              <option value="Pending">Pending</option>
+            </select>
+          </label>
+          <label>Amount (KES)
+            <input type="number" id="contrib-amount" min="0" step="50" value="200" required />
+          </label>
+          <label>M-Pesa Ref / Note
+            <input type="text" id="contrib-ref" placeholder="e.g., QK89X2... or Cash" />
+          </label>
+        </div>
+        <button type="submit" class="btn-primary">Save Contribution</button>
+        <p id="contrib-msg" class="msg"></p>
+      </form>
+      <div class="card">
+        <h2>Contribution Status</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Member</th><th>Status</th><th>Amount</th><th>Ref</th></tr>
+            </thead>
+            <tbody id="contrib-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TEAM BOARD -->
+    <section id="tab-board" class="panel" hidden>
+      <div class="card">
+        <h2>Monthly Accountability Board</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Prayers (Tue–Fri)</th>
+                <th>Practice Attend.</th>
+                <th>Punctuality</th>
+                <th>Bible Study</th>
+                <th>Contrib.</th>
+              </tr>
+            </thead>
+            <tbody id="board-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MEMBERS -->
+    <section id="tab-members" class="panel" hidden>
+      <div class="card">
+        <h2>Edit Members &amp; Target</h2>
+        <div style="margin-bottom:1rem;">
+          <label>Monthly Target (KES)
+            <input type="number" id="setting-target" min="0" step="50" />
+          </label>
+        </div>
+        <div id="roster-grid" class="roster-grid"></div>
+        <button type="button" id="save-members-btn" class="btn-primary">Save Members &amp; Target</button>
+        <p id="members-msg" class="msg"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js");
+      });
+    }
+  </script>
+</body>
+</html>
